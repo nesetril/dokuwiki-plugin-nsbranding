@@ -28,6 +28,7 @@ class action_plugin_nsbranding extends ActionPlugin
         $controller->register_hook('DETAIL_STARTED', 'BEFORE', $this, 'start');
         $controller->register_hook('DOKUWIKI_DONE', 'BEFORE', $this, 'finish');
         $controller->register_hook('PAGEUTILS_ID_HIDEPAGE', 'BEFORE', $this, 'hidePage');
+        $controller->register_hook('SITEMAP_GENERATE', 'BEFORE', $this, 'cleanSitemap');
         $controller->register_hook('COMMON_PAGETPL_LOAD', 'BEFORE', $this, 'prefillPage');
     }
 
@@ -40,6 +41,17 @@ class action_plugin_nsbranding extends ActionPlugin
     {
         $id = $event->data['id'];
         if (noNS($id) === Settings::PAGE && auth_quickaclcheck($id) < AUTH_EDIT) $event->data['hidden'] = true;
+    }
+
+    /**
+     * SITEMAP_GENERATE: remove the settings pages from the sitemap for search engines
+     *
+     * It is generated during the visit of any user, so it may contain the pages visible only to editors.
+     */
+    public function cleanSitemap(Event $event)
+    {
+        $regex = '/[\/:=]' . Settings::PAGE . '$/';
+        $event->data['items'] = array_filter($event->data['items'], fn($item) => !preg_match($regex, $item->url));
     }
 
     /**

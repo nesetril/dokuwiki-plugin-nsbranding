@@ -3,6 +3,7 @@
 namespace dokuwiki\plugin\nsbranding\test;
 
 use dokuwiki\plugin\nsbranding\Settings;
+use dokuwiki\Sitemap\Mapper;
 use DokuWikiTest;
 use TestRequest;
 
@@ -251,5 +252,26 @@ class BrandingTest extends DokuWikiTest
         $INPUT->server->set('REMOTE_USER', 'editor');
         $this->assertFalse(isHiddenPage('project:nsconfig'));
         $INPUT->server->remove('REMOTE_USER');
+    }
+
+    /**
+     * The sitemap for search engines never contains the settings pages, whoever triggers its generation
+     */
+    public function testSitemap(): void
+    {
+        global $conf;
+
+        $conf['sitemap'] = 1;
+        foreach (['project:start', 'project:nsconfig'] as $id) idx_addPage($id);
+        $this->assertFalse(isHiddenPage('project:nsconfig'));
+
+        foreach ([[0, 0], [1, 0], [1, 1], [2, 1]] as [$conf['userewrite'], $conf['useslash']]) {
+            @unlink(Mapper::getFilePath());
+            clearstatcache();
+            $this->assertTrue(Mapper::generate());
+            $sitemap = io_readFile(Mapper::getFilePath(), false);
+            $this->assertStringContainsString('start</loc>', $sitemap);
+            $this->assertStringNotContainsString('nsconfig', $sitemap);
+        }
     }
 }

@@ -2,9 +2,7 @@
 
 Give a namespace its own wiki title, tagline, logo and icons, set on a wiki page.
 
-| Without settings | Namespace with its own branding |
-|---|---|
-| ![Page with the default header](.github/screenshots/default.png) | ![Page with its own logo, title and tagline](.github/screenshots/branded.png) |
+![The same page without settings and with its own title, tagline, logo and icon](.github/screenshots/comparison.png)
 
 ## Usage
 

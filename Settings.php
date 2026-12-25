@@ -55,7 +55,7 @@ class Settings
     }
 
     /**
-     * Get the media files that do not exist or that the visitor may not read
+     * Get the media files that do not exist or that the visitor may not read, their options are ignored
      *
      * @return string[][] list of [value, option, settings page]
      */
@@ -103,7 +103,7 @@ class Settings
             }
         }
 
-        // the touch icon belongs to the logo: use the logo itself, or the default icon as SVG is not supported there
+        // the touch icon belongs to the logo: without its own one use the logo, or the default icon if it is an SVG
         if (isset($options['logo'])) {
             $isUsable = preg_match('/\.(png|jpe?g)$/', $options['logo']);
             $options['apple_icon'] ??= $isUsable ? $options['logo'] : self::DEFAULT;

@@ -4,6 +4,17 @@ Give a namespace its own wiki title, tagline, logo and icons, set on a wiki page
 
 ![The same page without settings and with its own title, tagline, logo and icon](.github/screenshots/comparison.png)
 
+## Why not a wiki farm?
+
+A [farm](https://www.dokuwiki.org/farms) runs several independent wikis on one DokuWiki installation. With this plugin, the websites only look separate, but they are still one wiki:
+
+- **One search** finds pages in all websites at once.
+- **Content can be shared** between them, for example with the [Include plugin](https://www.dokuwiki.org/plugin:include).
+- **Links, backlinks and media files** work across all of them.
+- **Users, permissions, plugins and settings** are managed only once.
+
+Choose a farm if the websites should be really independent, for example with different users, templates or configurations.
+
 ## Usage
 
 To change the header in the namespace `project`, create the page `project:nsconfig` with this content:

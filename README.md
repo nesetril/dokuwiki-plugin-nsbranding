@@ -1,6 +1,6 @@
 # Namespace Branding Plugin for DokuWiki
 
-Give a namespace its own wiki title, tagline, logo and icons, set on a wiki page.
+This plugin gives a namespace its own **title, tagline, logo and icons**, so parts of one wiki can look like separate websites. The settings are on a wiki page in the namespace. Everything is done on the server, without JavaScript.
 
 ![The same page without settings and with its own title, tagline, logo and icon](.github/screenshots/comparison.png)
 
@@ -15,9 +15,17 @@ A [farm](https://www.dokuwiki.org/farms) runs several independent wikis on one D
 
 Choose a farm if the websites should be really independent, for example with different users, templates or configurations.
 
+## Installation
+
+Search and install the plugin using the [Extension Manager](https://www.dokuwiki.org/plugin:extension). The plugin is made for the default `dokuwiki` template and needs PHP 8.1 or newer.
+
+If you install this plugin manually, make sure it is installed in `lib/plugins/nsbranding/` – if the folder is called differently, it will not work!
+
+Please refer to https://www.dokuwiki.org/extensions for additional info on how to install extensions in DokuWiki.
+
 ## Usage
 
-To change the header in the namespace `project`, create the page `project:nsconfig` with this content:
+Upload the logo in the Media Manager and create a page named `nsconfig` in the namespace, for example `project:nsconfig`. The page itself already shows the result when you save it.
 
 ```
 <code ini>
@@ -35,34 +43,28 @@ sitename_in_title = 0
 |---|---|
 | `title` | Wiki title next to the logo and in the browser tab |
 | `tagline` | Text below the title |
-| `logo` | Logo |
+| `logo` | Image next to the title |
 | `favicon` | Icon in the browser tab |
 | `apple_icon` | Icon for the home screen of a phone; if missing, a PNG or JPG logo is used |
 | `search` | `0` hides the search box from users who are not logged in |
 | `sitename_in_title` | `0` removes the wiki title in square brackets from the browser tab |
 
-All options are optional. Images are files in the Media Manager, written with the full namespace.
+You can leave out any option. Images are files in the Media Manager, always written with the full namespace, such as `project:logo.png`.
 
-The settings apply to the namespace and everything below it. A missing option is inherited from the higher namespaces, the value `default` restores the setting of the wiki. The logo links to the nearest start page upwards.
+The settings apply to the namespace and everything below it. An option missing in a namespace is inherited from the nearest higher `nsconfig` page that has it. The value `default` restores the setting of the wiki instead of inheriting.
+
+The logo links to the nearest start page instead of the start page of the wiki.
 
 ## Documentation
 
-All documentation for this plugin can be found at
+The full documentation, including the limitations, is at
 https://www.dokuwiki.org/plugin:nsbranding
-
-## Installation
-
-The plugin is made for the default `dokuwiki` template and needs PHP 8.1 or newer.
-
-If you install this plugin manually, make sure it is installed in `lib/plugins/nsbranding/` – if the folder is called differently, it will not work!
-
-Please refer to https://www.dokuwiki.org/extensions for additional info on how to install extensions in DokuWiki.
 
 ## Development
 
 The code was written by Claude (Anthropic's AI assistant) to the specification of Kamil Nešetřil. It is tested with DokuWiki “Mort”, “Librarian” and “Kaos” and with PHP up to 8.6.
 
-Please report bugs in [Issues](https://github.com/nesetril/dokuwiki-plugin-nsbranding/issues). Changes are described in [Releases](https://github.com/nesetril/dokuwiki-plugin-nsbranding/releases).
+Please report bugs in [Issues](https://github.com/nesetril/dokuwiki-plugin-nsbranding/issues). Changes are listed in [Commits](https://github.com/nesetril/dokuwiki-plugin-nsbranding/commits/main).
 
 ## License
 

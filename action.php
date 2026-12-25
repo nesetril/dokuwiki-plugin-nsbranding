@@ -94,7 +94,7 @@ class action_plugin_nsbranding extends ActionPlugin
      */
     protected function getReplacements(Settings $settings): array
     {
-        global $conf;
+        global $conf, $INPUT;
 
         $start = page_findnearest($conf['start']);
         $replacements = ['/<h1 class="logo">\s*<a href="\K[^"]*/' => $start ? wl($start) : wl()];
@@ -114,7 +114,8 @@ class action_plugin_nsbranding extends ActionPlugin
                 '<link rel="' . $rel . '" href="' . ml($icon) . '" type="' . $mime . '" />';
         }
 
-        if ($settings->isOff('search')) {
+        // logged in users always keep the search box
+        if ($settings->isOff('search') && $INPUT->server->str('REMOTE_USER') === '') {
             $replacements['/<form [^>]*id="dw__search".*?<\/form>/s'] = '';
         }
 

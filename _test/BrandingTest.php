@@ -71,6 +71,15 @@ class BrandingTest extends DokuWikiTest
     }
 
     /**
+     * The search box is hidden only from users who are not logged in
+     */
+    public function testSearchBox(): void
+    {
+        $this->assertStringNotContainsString('id="dw__search"', $this->html('project:start'));
+        $this->assertStringContainsString('id="dw__search"', $this->html('project:start', 'user'));
+    }
+
+    /**
      * Without a settings page the header stays as configured in the wiki
      */
     public function testDefault(): void

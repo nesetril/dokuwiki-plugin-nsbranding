@@ -29,7 +29,7 @@ sitename_in_title = 0
 | `logo` | Logo |
 | `favicon` | Icon in the browser tab |
 | `apple_icon` | Icon for the home screen of a phone; if missing, a PNG or JPG logo is used |
-| `search` | `0` hides the search box |
+| `search` | `0` hides the search box from users who are not logged in |
 | `sitename_in_title` | `0` removes the wiki title in square brackets from the browser tab |
 
 All options are optional. Images are files in the Media Manager, written with the full namespace.

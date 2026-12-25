@@ -1,0 +1,14 @@
+name: DokuWiki Default Tasks
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '23 4 17 * *'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  all:
+    uses: dokuwiki/github-action/.github/workflows/all.yml@main

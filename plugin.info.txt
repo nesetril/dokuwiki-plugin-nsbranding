@@ -1,0 +1,8 @@
+base   nsbranding
+author Kamil Nešetřil
+email  kamil.nesetril@seznam.cz
+date   2026-12-25
+name   Namespace Branding Plugin
+desc   Give a namespace its own wiki title, tagline, logo and icons, set on a wiki page
+url    https://www.dokuwiki.org/plugin:nsbranding
+phpmin 8.1

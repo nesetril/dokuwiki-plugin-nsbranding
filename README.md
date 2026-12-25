@@ -6,17 +6,35 @@ Give a namespace its own wiki title, tagline, logo and icons, set on a wiki page
 |---|---|
 | ![Page with the default header](.github/screenshots/default.png) | ![Page with its own logo, title and tagline](.github/screenshots/branded.png) |
 
-## Example
+## Usage
 
 To change the header in the namespace `project`, create the page `project:nsconfig` with this content:
 
-```ini
-title   = My Project
-tagline = What it is about
-logo    = wiki:my_logo.png
+```
+<code ini>
+title             = My Project
+tagline           = What it is about
+logo              = wiki:my_logo.png
+favicon           = wiki:my_favicon.ico
+apple_icon        = wiki:my_touch_icon.png
+search            = 0
+sitename_in_title = 0
+</code>
 ```
 
-The logo is a file in the Media Manager. The settings apply to the namespace and everything below it; a namespace inside it can change only some of them. The logo links to the nearest start page upwards. Icons, the search box and the browser tab title can be set too.
+| Option | Description |
+|---|---|
+| `title` | Wiki title next to the logo and in the browser tab |
+| `tagline` | Text below the title |
+| `logo` | Logo |
+| `favicon` | Icon in the browser tab |
+| `apple_icon` | Icon for the home screen of a phone; if missing, a PNG or JPG logo is used |
+| `search` | `0` hides the search box |
+| `sitename_in_title` | `0` removes the wiki title in square brackets from the browser tab |
+
+All options are optional. Images are files in the Media Manager, written with the full namespace.
+
+The settings apply to the namespace and everything below it. A missing option is inherited from the higher namespaces, the value `default` restores the setting of the wiki. The logo links to the nearest start page upwards.
 
 ## Documentation
 

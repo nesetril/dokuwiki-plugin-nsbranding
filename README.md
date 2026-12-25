@@ -25,7 +25,7 @@ Please refer to https://www.dokuwiki.org/extensions for additional info on how t
 
 ## Usage
 
-Upload the logo in the Media Manager and create a page named `nsconfig` in the namespace, for example `project:nsconfig`. The page itself already shows the result when you save it.
+Upload the logo in the Media Manager and create a page named `nsconfig` in the namespace, for example `project:nsconfig`. The editor is prefilled with all options; fill in only the ones you need. The page itself already shows the result when you save it.
 
 ```
 <code ini>
@@ -49,7 +49,7 @@ sitename_in_title = 0
 | `search` | `0` hides the search box from users who are not logged in |
 | `sitename_in_title` | `0` removes the wiki title in square brackets from the browser tab |
 
-You can leave out any option. Images are files in the Media Manager, always written with the full namespace, such as `project:logo.png`.
+You can leave out any option or leave it empty. Images are files in the Media Manager, always written with the full namespace, such as `project:logo.png`.
 
 The settings apply to the namespace and everything below it. An option missing in a namespace is inherited from the nearest `nsconfig` page in its parent namespaces that has it. The value `default` restores the setting of the wiki instead of inheriting.
 

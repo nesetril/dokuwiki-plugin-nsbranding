@@ -1,0 +1,9 @@
+<code ini>
+title             =
+tagline           =
+logo              =
+favicon           =
+apple_icon        =
+search            =
+sitename_in_title =
+</code>

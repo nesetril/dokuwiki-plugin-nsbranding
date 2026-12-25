@@ -28,6 +28,7 @@ class action_plugin_nsbranding extends ActionPlugin
         $controller->register_hook('DETAIL_STARTED', 'BEFORE', $this, 'start');
         $controller->register_hook('DOKUWIKI_DONE', 'BEFORE', $this, 'finish');
         $controller->register_hook('PAGEUTILS_ID_HIDEPAGE', 'BEFORE', $this, 'hidePage');
+        $controller->register_hook('COMMON_PAGETPL_LOAD', 'BEFORE', $this, 'prefillPage');
     }
 
     /**
@@ -39,6 +40,21 @@ class action_plugin_nsbranding extends ActionPlugin
     {
         $id = $event->data['id'];
         if (noNS($id) === Settings::PAGE && auth_quickaclcheck($id) < AUTH_EDIT) $event->data['hidden'] = true;
+    }
+
+    /**
+     * COMMON_PAGETPL_LOAD: prefill new settings pages with a list of all options
+     *
+     * Options left empty are ignored.
+     */
+    public function prefillPage(Event $event)
+    {
+        if (noNS($event->data['id']) !== Settings::PAGE) return;
+
+        $text = io_readFile($this->localFN('nsconfig'));
+        // the translation plugin should not offer translations of the settings
+        if (!plugin_isdisabled('translation') && !str_contains($text, '~~NOTRANS~~')) $text = "~~NOTRANS~~\n" . $text;
+        $event->data['tpl'] = $text;
     }
 
     /**

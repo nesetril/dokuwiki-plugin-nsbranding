@@ -2,6 +2,7 @@
 
 namespace dokuwiki\plugin\nsbranding\test;
 
+use dokuwiki\plugin\nsbranding\Settings;
 use DokuWikiTest;
 use TestRequest;
 
@@ -212,6 +213,24 @@ class BrandingTest extends DokuWikiTest
         $this->assertStringNotContainsString($title, $html);
         $this->assertStringContainsString(hsc($title), $html);
         $this->assertStringNotContainsString('evil.test', $html);
+    }
+
+    /**
+     * New settings pages are prefilled with all options, which have no effect until they are filled in
+     */
+    public function testPrefill(): void
+    {
+        $text = pageTemplate('project:sub:nsconfig');
+        preg_match_all('/^(\w+) *=$/m', $text, $names);
+        $known = (new \ReflectionClassConstant(Settings::class, 'OPTIONS'))->getValue();
+        $this->assertEqualsCanonicalizing($known, $names[1]);
+        $this->assertStringNotContainsString('NOTRANS', $text);
+        $this->assertStringNotContainsString('sitename_in_title', pageTemplate('project:sub:other'));
+
+        $html = $this->html('project:sub:page');
+        saveWikiText('project:sub:nsconfig', $text, 'test');
+        $header = fn($html) => strstr(strstr($html, '<h1 class="logo">'), '</header>', true);
+        $this->assertSame($header($html), $header($this->html('project:sub:page')));
     }
 
     /**

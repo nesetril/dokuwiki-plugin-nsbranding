@@ -13,7 +13,7 @@ A [farm](https://www.dokuwiki.org/farms) runs several independent wikis on one D
 - **Links, backlinks and media files** work across all of them.
 - **Users, permissions, plugins and settings** are managed only once.
 
-Choose a farm if the websites should be really independent, for example with different users, templates or configurations.
+Choose a farm if the websites need to be fully independent, for example with different users, templates or configurations.
 
 ## Installation
 
@@ -51,7 +51,7 @@ sitename_in_title = 0
 
 You can leave out any option. Images are files in the Media Manager, always written with the full namespace, such as `project:logo.png`.
 
-The settings apply to the namespace and everything below it. An option missing in a namespace is inherited from the nearest higher `nsconfig` page that has it. The value `default` restores the setting of the wiki instead of inheriting.
+The settings apply to the namespace and everything below it. An option missing in a namespace is inherited from the nearest `nsconfig` page in its parent namespaces that has it. The value `default` restores the setting of the wiki instead of inheriting.
 
 The logo links to the nearest start page instead of the start page of the wiki.
 

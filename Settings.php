@@ -5,14 +5,14 @@ namespace dokuwiki\plugin\nsbranding;
 /**
  * Settings that apply to the current page, collected from the settings pages of its namespaces
  *
- * An option missing in a namespace is inherited from the higher ones.
+ * Options missing in a namespace are inherited from its parent namespaces.
  */
 class Settings
 {
     /** name of the wiki page holding the settings of a namespace */
     public const PAGE = 'nsconfig';
 
-    /** value that restores the configuration of the wiki instead of inheriting from a higher namespace */
+    /** value that restores the wiki configuration instead of inheriting from a parent namespace */
     protected const DEFAULT = 'default';
 
     /** options containing a media ID */
@@ -38,7 +38,7 @@ class Settings
     }
 
     /**
-     * Get the value of an option, null if the configuration of the wiki should be used
+     * Get the value of an option, or null to use the wiki configuration
      */
     public function get(string $name): ?string
     {
@@ -47,7 +47,7 @@ class Settings
     }
 
     /**
-     * Has the option been switched off?
+     * Is the option turned off?
      */
     public function isOff(string $name): bool
     {
@@ -55,7 +55,7 @@ class Settings
     }
 
     /**
-     * Get the media files that do not exist or that the visitor may not read, their options are ignored
+     * Get the ignored media files, which do not exist or which the visitor is not allowed to read
      *
      * @return string[][] list of [value, option, settings page]
      */
@@ -65,7 +65,7 @@ class Settings
     }
 
     /**
-     * Find the readable settings pages of the current namespace and the higher ones, the nearest first
+     * Find the readable settings pages of the current namespace and its parents, nearest first
      *
      * @return string[] page IDs
      */
@@ -103,7 +103,7 @@ class Settings
             }
         }
 
-        // the touch icon belongs to the logo: without its own one use the logo, or the default icon if it is an SVG
+        // a new logo needs a matching touch icon: use the logo itself, or the default icon if the logo is an SVG
         if (isset($options['logo'])) {
             $isUsable = preg_match('/\.(png|jpe?g)$/', $options['logo']);
             $options['apple_icon'] ??= $isUsable ? $options['logo'] : self::DEFAULT;
@@ -130,7 +130,7 @@ class Settings
     }
 
     /**
-     * Remove quotes around the whole value and accept "default" in any case
+     * Remove quotes around the whole value and make "default" case-insensitive
      */
     protected function cleanValue(string $value): string
     {
@@ -139,9 +139,9 @@ class Settings
     }
 
     /**
-     * Does the media file exist and may the visitor read it?
+     * Does the media file exist, and is the visitor allowed to read it?
      *
-     * Without the permission check, the existence and size of protected files would be revealed.
+     * The permission check prevents revealing the existence and size of protected files.
      */
     protected function isReadable(string $media): bool
     {

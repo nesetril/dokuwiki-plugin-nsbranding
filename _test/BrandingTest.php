@@ -54,7 +54,7 @@ class BrandingTest extends DokuWikiTest
     }
 
     /**
-     * The settings of a namespace are applied to its subnamespaces and the logo links to the nearest start page
+     * The settings of a namespace apply to its subnamespaces, and the logo links to the nearest start page
      */
     public function testBranding(): void
     {
@@ -80,7 +80,7 @@ class BrandingTest extends DokuWikiTest
     }
 
     /**
-     * Without a settings page the header stays as configured in the wiki
+     * Without a settings page, the header stays as configured in the wiki
      */
     public function testDefault(): void
     {
@@ -94,7 +94,7 @@ class BrandingTest extends DokuWikiTest
     }
 
     /**
-     * Options missing in a namespace are inherited from the higher ones
+     * Options missing in a namespace are inherited from its parent namespaces
      */
     public function testInheritance(): void
     {
@@ -155,7 +155,7 @@ class BrandingTest extends DokuWikiTest
     }
 
     /**
-     * Editors see a message about a missing image on the settings page, visitors do not
+     * Editors see a message about a missing image on the settings page, but visitors do not
      */
     public function testMessage(): void
     {
@@ -184,7 +184,7 @@ class BrandingTest extends DokuWikiTest
     }
 
     /**
-     * An image that the visitor may not read is treated like a missing one
+     * An image that the visitor is not allowed to read is treated like a missing one
      */
     public function testProtectedMedia(): void
     {
@@ -200,7 +200,7 @@ class BrandingTest extends DokuWikiTest
     }
 
     /**
-     * Settings are escaped, a very long line does not break them
+     * Settings are escaped, and a very long line does not break them
      */
     public function testMaliciousSettings(): void
     {
